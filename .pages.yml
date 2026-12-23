@@ -173,7 +173,7 @@ content:
       - { name: name, label: Name, type: string, required: true }
       - { name: tagline, label: Line under your name, type: string }
       - { name: degree, label: Line on the Pharmacy page, type: string }
-      - { name: url, label: Website address, type: string, description: 'Add it once the site is live, for example https://esogibepeter.pages.dev' }
+      - { name: url, label: Website address, type: string, description: The address visitors use. Change it only if the site moves. }
       - { name: email, label: Email, type: string }
       - { name: whatsapp, label: WhatsApp number, type: string, description: 'With country code, for example 2348012345678. Leave empty to hide it.' }
       - { name: linkedin, label: LinkedIn, type: string }

@@ -27,7 +27,7 @@ export function pages({ settings: S, projects, certificates, experience, publica
   const contact = (...names) => contacts.filter(c => names.includes(c[0]));
 
   function page({ path, world = 'home', css, js = [], title, desc, body, image, font, empty, plain }) {
-    const r = path.endsWith('.html') ? '/' : '../'.repeat(path.split('/').filter(Boolean).length) || './';
+    const r = path.endsWith('.html') ? (S.url ? new URL(S.url).pathname.replace(/\/?$/, '/') : '/') : '../'.repeat(path.split('/').filter(Boolean).length) || './';
     const full = path ? `${title}, ${S.name}` : S.name, canon = S.url && !plain ? `${S.url}/${path}` : '';
     const html = `<!doctype html>
 <html lang="en" class="w-${world}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

@@ -1,32 +1,21 @@
 # Your portfolio: simple guide
 
-## Put it online (once)
+## How it is published
 
-1. **GitHub.** Go to https://github.com/new, name the repository `portfolio-website`, leave everything else empty and create it.
-2. **Send the files.** In a terminal opened in this folder, run these one at a time:
+- The site lives at https://peezarro.github.io/PeterEsogibe.github.io/
+- The files are in the GitHub repository `peezarro/PeterEsogibe.github.io`, on the `main` branch.
+- Every change to `main` rebuilds the site by itself. Progress shows under **Actions** in the repository.
+- This needs one setting: in the repository, **Settings**, **Pages**, **Source** set to **GitHub Actions**.
 
-   ```
-   git init -b main
-   git config user.name "peezarro"
-   git config user.email "peezarro@users.noreply.github.com"
-   git add .
-   git commit -m "Portfolio website"
-   git remote add origin https://github.com/peezarro/portfolio-website.git
-   git push -u origin main
-   ```
+## Connect the forms (once)
 
-   A GitHub sign-in window may open. Sign in there.
-3. **Cloudflare Pages.** Sign in at https://dash.cloudflare.com (the free plan is enough). Open **Workers & Pages**, choose **Create application**, then follow the link at the bottom of the page to **Pages** and pick **Import an existing Git repository**. Choose `portfolio-website` and set:
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-
-   Press **Save and Deploy**. You get an address like `https://portfolio-website.pages.dev`.
-4. **Forms.** Go to https://app.pagescms.org, sign in with GitHub and give it access to `portfolio-website` only.
-5. In the forms, open **Site settings**, paste your new address into **Website address** and save. Search engines and link previews need it.
+1. Go to https://app.pagescms.org and sign in with GitHub.
+2. Give it access to `PeterEsogibe.github.io` only.
+3. Open the project and make sure the branch is `main`.
 
 ## Add a project
 
-1. Open https://app.pagescms.org and choose `portfolio-website`.
+1. Open https://app.pagescms.org and choose `PeterEsogibe.github.io`.
 2. Open **Projects** and press **Add a project**.
 3. Fill in the title and category. Everything else is optional.
 4. Upload the cover image. For video, paste the YouTube link.
