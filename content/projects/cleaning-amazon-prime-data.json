@@ -1,0 +1,21 @@
+{
+  "title": "Cleaning the Amazon Prime dataset",
+  "category": "analytics",
+  "alsoIn": [],
+  "summary": "",
+  "role": "Code",
+  "organisation": "",
+  "kind": "",
+  "date": "",
+  "cover": "",
+  "gallery": [],
+  "file": "",
+  "youtube": "",
+  "tools": [
+    "Python"
+  ],
+  "link": "https://github.com/peezarro/Data-cleaning-On-Amazon-Tv-Shows-Movies-Dataset-using-Python",
+  "stats": [],
+  "featured": false,
+  "order": 103
+}

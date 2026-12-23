@@ -1,0 +1,21 @@
+{
+  "title": "Amazon movies and shows",
+  "category": "analytics",
+  "alsoIn": [],
+  "summary": "",
+  "role": "Dashboard",
+  "organisation": "",
+  "kind": "",
+  "date": "",
+  "cover": "/media/amazon-dashboard.webp",
+  "gallery": [],
+  "file": "",
+  "youtube": "",
+  "tools": [
+    "Tableau"
+  ],
+  "link": "https://public.tableau.com/app/profile/esogibe.peter/viz/amazonmovieshowsanalysis/Dashboard1",
+  "stats": [],
+  "featured": false,
+  "order": 88
+}

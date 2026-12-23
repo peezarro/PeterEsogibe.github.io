@@ -1,0 +1,25 @@
+{
+  "title": "Medicaid spending by drug",
+  "category": "analytics",
+  "alsoIn": [
+    "pharmacy"
+  ],
+  "summary": "",
+  "role": "Analysis",
+  "organisation": "",
+  "kind": "",
+  "date": "",
+  "cover": "",
+  "gallery": [],
+  "file": "",
+  "youtube": "",
+  "tools": [
+    "Power BI",
+    "DAX"
+  ],
+  "link": "",
+  "stats": [],
+  "featured": false,
+  "order": 84,
+  "art": "medicaid"
+}

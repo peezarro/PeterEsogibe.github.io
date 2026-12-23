@@ -1,0 +1,182 @@
+# Forms shown in Pages CMS (https://app.pagescms.org).
+media:
+  - name: images
+    label: Images
+    input: media
+    output: /media
+    extensions: [jpg, jpeg, png, webp, gif]
+    rename: safe
+    maxsize: 15MB
+  - name: files
+    label: PDFs and certificates
+    input: media/files
+    output: /media/files
+    extensions: [pdf, jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 15MB
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    format: json
+    filename: '{primary}.json'
+    create: { label: Add a project }
+    view:
+      fields: [title, category, order]
+      primary: title
+      sort: [order, title, date]
+      search: [title, category]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: category
+        label: Category
+        description: Decides which section the project lives in.
+        type: select
+        required: true
+        options:
+          values:
+            - { value: motion, label: 'Studio: Motion design' }
+            - { value: graphic, label: 'Studio: Graphic design' }
+            - { value: brand, label: 'Studio: Brand design' }
+            - { value: video, label: 'Studio: Video editing' }
+            - { value: analytics, label: 'Data: Analytics' }
+            - { value: automation, label: 'Data: AI automation' }
+            - { value: ai-engineering, label: 'Data: AI engineering' }
+            - { value: pharmacy, label: 'Pharmacy: Practice and outreach' }
+            - { value: pharmacovigilance, label: 'Pharmacy: Pharmacovigilance' }
+      - name: alsoIn
+        label: Also show in
+        description: For work that belongs in two places, such as a health dashboard.
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: studio, label: Studio }
+            - { value: data, label: 'Data & AI' }
+            - { value: pharmacy, label: Pharmacy }
+      - { name: summary, label: Short description, type: text, description: One sentence is enough. }
+      - { name: role, label: Type of work or your role, type: string, description: 'For example: Social design, Dashboard, Campaign lead.' }
+      - { name: organisation, label: Client or organisation, type: string }
+      - name: kind
+        label: Client or practice work?
+        type: select
+        options:
+          values: [Client work, Concept work, Personal project, Volunteer work]
+      - { name: date, label: Date, type: date, default: '' }
+      - { name: cover, label: Cover image, type: image, options: { media: images } }
+      - { name: gallery, label: More images, type: image, options: { media: images, multiple: { max: 30 }, unique: true } }
+      - { name: youtube, label: YouTube link, type: string, description: Paste the normal video link. }
+      - { name: file, label: PDF, type: file, options: { media: files, extensions: [pdf] } }
+      - { name: tools, label: Tools used, type: string, list: true }
+      - { name: link, label: Link to the live project, type: string, description: Starts with https:// }
+      - name: stats
+        label: Real results
+        description: Only numbers you can back up.
+        type: object
+        list: { max: 4 }
+        fields:
+          - { name: number, label: Number, type: string }
+          - { name: label, label: What it counts, type: string }
+      - { name: featured, label: Feature it large, type: boolean, default: false }
+      - { name: order, label: Order, type: number, default: 5, description: Lower numbers come first. }
+      - { name: demo, label: Placeholder, type: boolean, default: false, description: 'Leave off for real work. Placeholders hide themselves once real work is added.' }
+
+  - name: certificates
+    label: Certificates
+    type: collection
+    path: content/certificates
+    format: json
+    filename: '{primary}.json'
+    create: { label: Add a certificate }
+    view:
+      fields: [title, issuer, date]
+      primary: title
+      sort: [date, title, order]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Certificate name, type: string, required: true }
+      - { name: issuer, label: Issued by, type: string }
+      - { name: date, label: Date, type: date, default: '' }
+      - name: fields
+        label: Fields
+        description: The certificate also appears in each matching section.
+        type: select
+        required: true
+        options:
+          multiple: true
+          values:
+            - { value: pharmacy, label: Pharmacy }
+            - { value: pharmacovigilance, label: Pharmacovigilance }
+            - { value: data, label: Data }
+            - { value: ai, label: AI }
+            - { value: design, label: Design }
+            - { value: cms, label: 'CMS and marketing (HubSpot and others)' }
+      - { name: file, label: Certificate image or PDF, type: file, options: { media: files } }
+      - { name: link, label: Link to verify it, type: string, description: Starts with https:// }
+      - { name: order, label: Order, type: number, default: 5, description: Lower numbers come first. }
+      - { name: demo, label: Placeholder, type: boolean, default: false, description: 'Leave off for real work. Placeholders hide themselves once real work is added.' }
+
+  - name: experience
+    label: Experience
+    type: collection
+    path: content/experience
+    format: json
+    filename: '{primary}.json'
+    create: { label: Add experience }
+    view: { fields: [place, role, order], primary: place, sort: [order, place], default: { sort: order, order: asc } }
+    fields:
+      - { name: place, label: Place, type: string, required: true }
+      - { name: role, label: Role, type: string, required: true }
+      - { name: start, label: Started, type: string, description: 'For example: Jan 2025' }
+      - { name: end, label: Ended, type: string, description: 'For example: Jan 2026, or Now' }
+      - { name: points, label: Units or duties, type: string, list: true, description: Two or three words each. }
+      - name: world
+        label: Section
+        type: select
+        required: true
+        default: pharmacy
+        options:
+          values:
+            - { value: pharmacy, label: Pharmacy }
+            - { value: data, label: 'Data & AI' }
+            - { value: studio, label: Studio }
+      - { name: order, label: Order, type: number, default: 5, description: Lower numbers come first. }
+
+  - name: publications
+    label: Research
+    type: collection
+    path: content/publications
+    format: json
+    filename: '{primary}.json'
+    create: { label: Add an article }
+    view: { fields: [title, date], primary: title, sort: [date], default: { sort: date, order: desc } }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: journal, label: Journal, type: string }
+      - { name: role, label: Your role, type: string, default: Co-author }
+      - { name: date, label: Published, type: date, default: '' }
+      - { name: link, label: Link, type: string, description: Starts with https:// }
+
+  - name: settings
+    label: Site settings
+    type: file
+    path: content/settings.json
+    operations: { delete: false }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: tagline, label: Line under your name, type: string }
+      - { name: degree, label: Line on the Pharmacy page, type: string }
+      - { name: url, label: Website address, type: string, description: 'Add it once the site is live, for example https://esogibepeter.pages.dev' }
+      - { name: email, label: Email, type: string }
+      - { name: whatsapp, label: WhatsApp number, type: string, description: 'With country code, for example 2348012345678. Leave empty to hide it.' }
+      - { name: linkedin, label: LinkedIn, type: string }
+      - { name: behance, label: Behance, type: string }
+      - { name: github, label: GitHub, type: string }
+      - { name: youtube, label: YouTube channel, type: string }

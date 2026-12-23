@@ -1,0 +1,11 @@
+/* Every page colour lives here. Change a value and the whole section follows.
+   The 3D graphics keep their own colours in assets/js/core.js and chrome.js. */
+.w-home{--bg:#050608;--fg:#fff;--dim:#A9ADB8;--line:#ffffff2e;--accent:#D8F34E;--on-accent:#0B0C08;--panel:#14161B;
+  --lime:#D8F34E;--blue:#3D7BFF;--navy:#0A2540;--green:#0B7F58;
+  --studio-hi:#3A3A3A;--studio-mid:#1B1B1B;--studio-lo:#0A0A0A;--studio-fg:#F3F3F1;--data-hi:#1A3F9E;--data-mid:#0A1531}
+.w-studio{--bg:#070707;--fg:#F3F3F1;--dim:#A3A3A1;--line:#ffffff24;--accent:#D8F34E;--on-accent:#0B0C08;--panel:#161616;
+  --lime:#D8F34E;--tile:#0B0B0B;--case:#0D0D0D}
+.w-data{--bg:#030409;--fg:#F2F5FF;--dim:#9AA6C4;--line:#ffffff26;--accent:#5CF2C8;--on-accent:#04231A;--panel:#0D1224;
+  --blue:#4C86FF;--mint:#5CF2C8;--node:#0B1431;--white:#fff;--on-white:#05070F}
+.w-pharmacy{--bg:#fff;--fg:#0A2540;--dim:#4C6378;--line:#0A254018;--accent:#0B7F58;--on-accent:#fff;--panel:#EFF5F7;
+  --navy:#0A2540;--green:#0B7F58;--mist:#EFF5F7;--track:#DDE6EC;--on-navy:#fff;--on-navy-dim:#C5D5E2;--navy-line:#ffffff66}

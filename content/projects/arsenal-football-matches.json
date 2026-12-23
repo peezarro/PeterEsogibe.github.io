@@ -1,0 +1,21 @@
+{
+  "title": "Arsenal football matches",
+  "category": "analytics",
+  "alsoIn": [],
+  "summary": "",
+  "role": "Dashboard",
+  "organisation": "",
+  "kind": "",
+  "date": "",
+  "cover": "/media/arsenal-dashboard.webp",
+  "gallery": [],
+  "file": "",
+  "youtube": "",
+  "tools": [
+    "Tableau"
+  ],
+  "link": "https://public.tableau.com/app/profile/esogibe.peter/viz/AnalysisonArsenalFootballMatches/Dashboard1",
+  "stats": [],
+  "featured": false,
+  "order": 80
+}

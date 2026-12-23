@@ -1,0 +1,12 @@
+{
+  "title": "Demo: Pharmacovigilance",
+  "issuer": "",
+  "date": "",
+  "fields": [
+    "pharmacovigilance"
+  ],
+  "file": "",
+  "link": "",
+  "order": 100,
+  "demo": true
+}

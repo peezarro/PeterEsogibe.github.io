@@ -1,0 +1,17 @@
+{
+  "place": "UNTH, Enugu",
+  "role": "Intern pharmacist",
+  "start": "Jan 2025",
+  "end": "Jan 2026",
+  "points": [
+    "Oncology",
+    "ICU",
+    "Accident & Emergency",
+    "Theatre",
+    "Wards",
+    "NHIA",
+    "Stores"
+  ],
+  "world": "pharmacy",
+  "order": 10
+}

@@ -1,0 +1,7 @@
+@font-face{font-family:Geist;src:url(../fonts/geist.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Darker Grotesque";src:url(../fonts/darker-grotesque.woff2) format("woff2");font-weight:500 900;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(../fonts/hanken-grotesk.woff2) format("woff2");font-weight:400 800;font-display:swap}
+.w-studio{--pad:clamp(18px,3vw,48px)}.w-pharmacy{--pad:clamp(20px,5vw,88px)}
+*{box-sizing:border-box;margin:0}html{background:var(--bg);-webkit-text-size-adjust:100%}img{max-width:100%}button{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;z-index:999;left:12px;top:-80px;background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:8px}.skip:focus{top:12px}
