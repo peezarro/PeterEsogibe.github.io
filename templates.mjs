@@ -49,7 +49,8 @@ ${join(js, f => `<script src="${r}assets/js/${f}.js?v=${version}"></script>`)}
   const alt = (p, i = 0) => p.title + (p.role ? ', ' + p.role.toLowerCase() : '') + (i ? ` ${i + 1}` : '');
   const media = (r, p, o) => p.imgs[0] ? pic(r, p.imgs[0], alt(p), o) : p.vid ? `<img src="https://i.ytimg.com/vi/${p.vid}/hqdefault.jpg" alt="${esc(p.title)}" width="480" height="360" loading="lazy">` : ART[p.art] || `<span class="blank" aria-hidden="true">${esc(p.title)}</span>`;
   const video = (r, p) => p.vid ? `<div class="video"><button type="button" data-yt="${p.vid}" aria-label="Play ${esc(p.title)}">${media(r, p, { sizes: '(max-width:760px) 100vw, 60vw' })}<span aria-hidden="true"></span></button></div>` : '';
-  const line = p => [p.role, p.organisation].filter(Boolean).map(esc).join(', ') || esc(p.tools.join(', '));
+  // Practice pieces are labelled wherever they appear, so nobody mistakes them for client jobs.
+  const line = p => [p.role, p.organisation, /^(Concept|Personal)/.test(p.kind || '') && p.kind.toLowerCase()].filter(Boolean).map(esc).join(', ') || esc(p.tools.join(', '));
   const json = d => `<script type="application/json" id="covers">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`;
   const nav = r => join(Object.keys(NAMES), w => `<a href="${r}${w}/">${esc(NAMES[w])}</a>`);
   const card = (r, p) => { const t = p.url ? 'a' : 'div'; return `<${t} class="card-p${p.demo ? ' demo' : ''}"${p.url ? ` href="${r}${p.url}"` : ''}><span class="m">${p.live ? `<canvas data-live="${esc(p.live)}" aria-hidden="true"></canvas>` : media(r, p, { sizes: '(max-width:760px) 100vw, 33vw' })}</span><b>${esc(p.title)}</b><span class="l">${line(p)}</span></${t}>`; };
